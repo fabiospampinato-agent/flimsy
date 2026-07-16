@@ -148,7 +148,7 @@ class Signal<T = unknown> {
 
     // There is a parent and it's stale, we need to refresh it first
     // Refreshing the parent may cause other computations to be refreshed too, if needed
-    // If we don't do this we get a "glitch", your code could simulaneously see values that don't make sense toghether, like "count" === 3 and "doubleCount" === 4 because it hasn't been updated yet maybe
+    // If we don't do this we get a "glitch", your code could simulaneously see values that don't make sense together, like "count" === 3 and "doubleCount" === 4 because it hasn't been updated yet maybe
     if ( this.parent?.waiting ) {
 
       this.parent.update ();
@@ -392,7 +392,7 @@ class Computation<T = unknown> extends Observer {
 
     // Marking computations depending on us as stale
     // We only need to do this once, when the "waiting" counter goes from 0 to 1
-    // We also tell them that nothing changed, becuase we don't know if something will change yet
+    // We also tell them that nothing changed, because we don't know if something will change yet
     if ( !this.waiting && change > 0 ) {
 
       this.signal.stale ( 1, false );
@@ -402,7 +402,7 @@ class Computation<T = unknown> extends Observer {
     // Update the counter
     this.waiting += change;
 
-    // Internally we need to use the "fresh" status we recevied to understand if at least one of our dependencies changed
+    // Internally we need to use the "fresh" status we received to understand if at least one of our dependencies changed
     this.fresh ||= fresh;
 
     // Are we still waiting for something?
